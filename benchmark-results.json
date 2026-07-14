@@ -1,0 +1,64 @@
+{
+  "benchmarks": [
+    {
+      "model": "Big Pickle",
+      "scores": {
+        "coding": null,
+        "debugging": null,
+        "planning": null,
+        "research": null,
+        "evaluation": null
+      }
+    },
+    {
+      "model": "DeepSeek V4 Flash Free",
+      "scores": {
+        "coding": null,
+        "debugging": null,
+        "planning": null,
+        "research": null,
+        "evaluation": null
+      }
+    },
+    {
+      "model": "Hy3 Free",
+      "scores": {
+        "coding": null,
+        "debugging": null,
+        "planning": null,
+        "research": null,
+        "evaluation": null
+      }
+    },
+    {
+      "model": "MiMo V2.5 Free",
+      "scores": {
+        "coding": null,
+        "debugging": null,
+        "planning": null,
+        "research": null,
+        "evaluation": null
+      }
+    },
+    {
+      "model": "Nemotron 3 Ultra Free",
+      "scores": {
+        "coding": null,
+        "debugging": null,
+        "planning": null,
+        "research": null,
+        "evaluation": null
+      }
+    },
+    {
+      "model": "North Mini Code Free",
+      "scores": {
+        "coding": null,
+        "debugging": null,
+        "planning": null,
+        "research": null,
+        "evaluation": null
+      }
+    }
+  ]
+}

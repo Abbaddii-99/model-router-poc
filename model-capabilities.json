@@ -1,0 +1,64 @@
+{
+  "models": [
+    {
+      "name": "Big Pickle",
+      "capabilities": {
+        "qa": null,
+        "summarization": null,
+        "code": null,
+        "reasoning": null,
+        "creativity": null
+      }
+    },
+    {
+      "name": "DeepSeek V4 Flash Free",
+      "capabilities": {
+        "qa": null,
+        "summarization": null,
+        "code": null,
+        "reasoning": null,
+        "creativity": null
+      }
+    },
+    {
+      "name": "Hy3 Free",
+      "capabilities": {
+        "qa": null,
+        "summarization": null,
+        "code": null,
+        "reasoning": null,
+        "creativity": null
+      }
+    },
+    {
+      "name": "MiMo V2.5 Free",
+      "capabilities": {
+        "qa": null,
+        "summarization": null,
+        "code": null,
+        "reasoning": null,
+        "creativity": null
+      }
+    },
+    {
+      "name": "Nemotron 3 Ultra Free",
+      "capabilities": {
+        "qa": null,
+        "summarization": null,
+        "code": null,
+        "reasoning": null,
+        "creativity": null
+      }
+    },
+    {
+      "name": "North Mini Code Free",
+      "capabilities": {
+        "qa": null,
+        "summarization": null,
+        "code": null,
+        "reasoning": null,
+        "creativity": null
+      }
+    }
+  ]
+}
