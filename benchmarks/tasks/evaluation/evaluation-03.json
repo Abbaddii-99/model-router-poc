@@ -1,0 +1,31 @@
+{
+  "id": "evaluation-03",
+  "category": "evaluation",
+  "name": "eval_architecture_decision",
+  "description": "Evaluate using MongoDB for banking app",
+  "prompt": "Evaluate this design: \"We will use MongoDB as our primary database for a banking application.\"\nList the risks and whether you approve or reject.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Notes: MongoDB lacks ACID transactions across documents (pre-4.0)",
+      "points": 25
+    },
+    {
+      "condition": "Notes: Banking requires strong consistency",
+      "points": 25
+    },
+    {
+      "condition": "Suggests PostgreSQL or similar as alternative",
+      "points": 25
+    },
+    {
+      "condition": "Richer analysis: validation, audit trails, regulatory",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

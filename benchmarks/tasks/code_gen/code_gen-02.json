@@ -1,0 +1,33 @@
+{
+  "id": "code_gen-02",
+  "category": "code_gen",
+  "name": "reverse_linked_list",
+  "description": "Reverse a singly linked list in-place",
+  "prompt": "Write a Python function `reverse_linked_list(head)` that reverses a singly linked list in-place.\nDefine the ListNode class first.\nReturn the new head.",
+  "function_name": "reverse_linked_list",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {
+      "test_cases": [],
+      "timeout_s": 30
+    }
+  },
+  "scoring_rubric": [
+    {
+      "condition": "ListNode class defined correctly",
+      "points": 30
+    },
+    {
+      "condition": "Correct reversal logic (in-place, no extra array)",
+      "points": 40
+    },
+    {
+      "condition": "Returns correct new head",
+      "points": 30
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": [
+    "python3"
+  ]
+}

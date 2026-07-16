@@ -1,0 +1,74 @@
+{
+  "id": "code_gen-01",
+  "category": "code_gen",
+  "name": "fizzbuzz",
+  "description": "Generate FizzBuzz function",
+  "prompt": "Write a Python function `fizzbuzz(n)` that returns a list of strings.\nFor numbers 1 to n:\n- If divisible by 3: \"Fizz\"\n- If divisible by 5: \"Buzz\"\n- If both: \"FizzBuzz\"\n- Otherwise: the number as a string",
+  "function_name": "fizzbuzz",
+  "evaluation": {
+    "method": "exact_execution",
+    "config": {
+      "test_cases": [
+        {
+          "input": {
+            "n": 15
+          },
+          "expected": [
+            "1",
+            "2",
+            "Fizz",
+            "4",
+            "Buzz",
+            "Fizz",
+            "7",
+            "8",
+            "Fizz",
+            "Buzz",
+            "11",
+            "Fizz",
+            "13",
+            "14",
+            "FizzBuzz"
+          ]
+        },
+        {
+          "input": {
+            "n": 1
+          },
+          "expected": [
+            "1"
+          ]
+        },
+        {
+          "input": {
+            "n": 3
+          },
+          "expected": [
+            "1",
+            "2",
+            "Fizz"
+          ]
+        }
+      ],
+      "timeout_s": 30
+    }
+  },
+  "scoring_rubric": [
+    {
+      "condition": "All test cases pass",
+      "points": 50
+    },
+    {
+      "condition": "Correct loop structure",
+      "points": 25
+    },
+    {
+      "condition": "Correct string conversion for non-special numbers",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": [
+    "python3"
+  ]
+}

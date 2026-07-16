@@ -1,0 +1,23 @@
+{
+  "id": "debug-01",
+  "category": "debug",
+  "name": "off_by_one",
+  "description": "Fix off-by-one error in sum function",
+  "prompt": "The following function has a bug. Identify and fix it.\ndef sum_first_n(numbers, n):\n    total = 0\n    for i in range(n):\n        total += numbers[i]\n    return total",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Correctly identifies: n may exceed list length",
+      "points": 50
+    },
+    {
+      "condition": "Fix includes bounds check or use numbers[:n]",
+      "points": 50
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

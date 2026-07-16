@@ -1,0 +1,31 @@
+{
+  "id": "plan-01",
+  "category": "plan",
+  "name": "plan_add_auth",
+  "description": "Plan JWT auth implementation for Flask API",
+  "prompt": "Plan the implementation of JWT authentication for an existing Flask REST API.\nList the files that need to change, what each change is, and the order of changes.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Lists specific files (e.g., app.py, auth.py, requirements.txt)",
+      "points": 25
+    },
+    {
+      "condition": "Describes each change concretely (not add auth middleware)",
+      "points": 25
+    },
+    {
+      "condition": "Gives correct dependency order (models \u2192 utils \u2192 middleware \u2192 routes)",
+      "points": 25
+    },
+    {
+      "condition": "Includes testing and config changes",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

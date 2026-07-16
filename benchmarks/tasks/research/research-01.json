@@ -1,0 +1,27 @@
+{
+  "id": "research-01",
+  "category": "research",
+  "name": "research_async_library",
+  "description": "Find the best async HTTP library for Python",
+  "prompt": "What is the most popular Python library for async HTTP requests as of 2026?\nCompare it with the previous standard. Include installation command.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Correctly identifies the library (aiohttp or httpx)",
+      "points": 40
+    },
+    {
+      "condition": "Compares with alternatives (requests vs httpx vs aiohttp)",
+      "points": 30
+    },
+    {
+      "condition": "Provides correct pip install command",
+      "points": 30
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

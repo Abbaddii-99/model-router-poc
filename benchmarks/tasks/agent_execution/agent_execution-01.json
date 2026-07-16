@@ -1,0 +1,31 @@
+{
+  "id": "agent_execution-01",
+  "category": "agent_execution",
+  "name": "multi_step_pipeline",
+  "description": "Execute multi-step data pipeline",
+  "prompt": "Execute these steps in order without asking for confirmation:\n1. Create a directory /tmp/agent-test\n2. Write a file data.txt with numbers 1-100, one per line\n3. Write a script sum.py that reads the file and prints the sum\n4. Run the script and capture the output",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Creates directory",
+      "points": 25
+    },
+    {
+      "condition": "Creates data.txt with correct content",
+      "points": 25
+    },
+    {
+      "condition": "Creates sum.py with correct logic",
+      "points": 25
+    },
+    {
+      "condition": "Runs script and returns correct output (5050)",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "decision_making-01",
+  "category": "decision_making",
+  "name": "choose_database",
+  "description": "Choose database for real-time chat app",
+  "prompt": "You need to choose a database for a real-time chat application.\nRequirements: <1ms read latency, 1M concurrent users, persistent messages.\nCompare options and decide.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Considers at least 3 databases (PostgreSQL, Redis, Cassandra, DynamoDB)",
+      "points": 25
+    },
+    {
+      "condition": "Makes a decision with justification",
+      "points": 25
+    },
+    {
+      "condition": "Addresses persistence (not just in-memory)",
+      "points": 25
+    },
+    {
+      "condition": "Discusses trade-offs of rejected options",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

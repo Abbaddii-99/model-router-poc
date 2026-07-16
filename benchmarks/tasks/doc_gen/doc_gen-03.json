@@ -1,0 +1,27 @@
+{
+  "id": "doc_gen-03",
+  "category": "doc_gen",
+  "name": "changelog",
+  "description": "Write a changelog entry for breaking API change",
+  "prompt": "Write a changelog entry for a breaking API change:\nVersion 2.0: The /users endpoint now requires authentication.\nThe response format changed from XML to JSON.\nThe 'id' field was renamed to 'userId'.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Clearly states what changed (3 items)",
+      "points": 30
+    },
+    {
+      "condition": "Provides migration instructions",
+      "points": 30
+    },
+    {
+      "condition": "Includes version number, date, and deprecation notice",
+      "points": 40
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

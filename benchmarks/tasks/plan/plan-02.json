@@ -1,0 +1,31 @@
+{
+  "id": "plan-02",
+  "category": "plan",
+  "name": "plan_migrate_db",
+  "description": "Plan PostgreSQL 12 to 15 migration",
+  "prompt": "Plan migrating a production PostgreSQL database from version 12 to 15.\nList steps, rollback strategy, and downtime considerations.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Lists pre-migration steps (backup, compatibility check)",
+      "points": 25
+    },
+    {
+      "condition": "Migration procedure (pg_dump/restore or pg_upgrade)",
+      "points": 25
+    },
+    {
+      "condition": "Rollback plan (keep old version, restore from backup)",
+      "points": 25
+    },
+    {
+      "condition": "Discusses downtime and mitigation (replica, blue-green)",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

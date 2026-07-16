@@ -1,0 +1,31 @@
+{
+  "id": "evaluation-02",
+  "category": "evaluation",
+  "name": "eval_ml_claim",
+  "description": "Evaluate an ML model performance claim",
+  "prompt": "Evaluate this claim: \"Our new model achieves 99.9% accuracy on ImageNet.\"\nWhat questions should you ask before accepting this result?",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Asks about test set / data leakage",
+      "points": 25
+    },
+    {
+      "condition": "Asks about class balance / per-class accuracy",
+      "points": 25
+    },
+    {
+      "condition": "Asks about comparison baseline",
+      "points": 25
+    },
+    {
+      "condition": "Asks about reproducibility / confidence intervals",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

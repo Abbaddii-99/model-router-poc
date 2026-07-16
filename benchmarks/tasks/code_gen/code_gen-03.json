@@ -1,0 +1,64 @@
+{
+  "id": "code_gen-03",
+  "category": "code_gen",
+  "name": "csv_parser",
+  "description": "Write a CSV parser without using csv module",
+  "prompt": "Write a Python function `parse_csv(text)` that parses a CSV string into a list of dicts.\nFirst row is the header. Handle quoted fields with commas inside them.\nDo not use the csv module.\nExample: parse_csv(\"a,b\\n1,2\\n3,4\") \u2192 [{\"a\": \"1\", \"b\": \"2\"}, {\"a\": \"3\", \"b\": \"4\"}]",
+  "function_name": "parse_csv",
+  "evaluation": {
+    "method": "exact_execution",
+    "config": {
+      "test_cases": [
+        {
+          "input": {
+            "text": "a,b\n1,2\n3,4"
+          },
+          "expected": [
+            {
+              "a": "1",
+              "b": "2"
+            },
+            {
+              "a": "3",
+              "b": "4"
+            }
+          ]
+        },
+        {
+          "input": {
+            "text": "a,b\n\"x,y\",3"
+          },
+          "expected": [
+            {
+              "a": "x,y",
+              "b": "3"
+            }
+          ]
+        }
+      ],
+      "timeout_s": 30
+    }
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Correct header parsing",
+      "points": 25
+    },
+    {
+      "condition": "Correct row splitting (ignores commas inside quotes)",
+      "points": 25
+    },
+    {
+      "condition": "Correct output structure (list of dicts)",
+      "points": 25
+    },
+    {
+      "condition": "Handles quoted fields with embedded commas",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": [
+    "python3"
+  ]
+}

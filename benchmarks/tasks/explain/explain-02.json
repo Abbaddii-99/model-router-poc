@@ -1,0 +1,27 @@
+{
+  "id": "explain-02",
+  "category": "explain",
+  "name": "explain_index_vs_btree",
+  "description": "Explain hash index vs B-tree index",
+  "prompt": "Explain the difference between a hash index and a B-tree index in databases.\nWhen would you use each?",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Hash index: O(1) for exact lookups, no range queries",
+      "points": 30
+    },
+    {
+      "condition": "B-tree: O(log n), supports range queries and sorting",
+      "points": 30
+    },
+    {
+      "condition": "Gives concrete use cases (hash: primary key lookup; B-tree: ORDER BY, range)",
+      "points": 40
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "evaluation-01",
+  "category": "evaluation",
+  "name": "eval_code_output",
+  "description": "Evaluate Python code for correctness, performance, style",
+  "prompt": "Evaluate this code for correctness, performance, and style:\ndef get_even(numbers):\n    evens = []\n    for i in range(len(numbers)):\n        if numbers[i] % 2 == 0:\n            evens.append(numbers[i])\n    return evens",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Correctly says code works but is not idiomatic",
+      "points": 30
+    },
+    {
+      "condition": "Suggests list comprehension instead",
+      "points": 30
+    },
+    {
+      "condition": "Notes: O(n) is optimal, style is fine otherwise",
+      "points": 40
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

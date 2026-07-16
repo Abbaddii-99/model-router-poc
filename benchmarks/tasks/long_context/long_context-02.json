@@ -1,0 +1,27 @@
+{
+  "id": "long_context-02",
+  "category": "long_context",
+  "name": "multifile_review",
+  "description": "Review security of a multi-file web application",
+  "prompt": "A web application has the following files. Review the security of the entire application and list all vulnerabilities with line references.\n\napp.py:\nfrom flask import Flask, request, render_template\nimport sqlite3\napp = Flask(__name__)\n@app.route('/user')\ndef get_user():\n    conn = sqlite3.connect('app.db')\n    username = request.args.get('name')\n    query = f\"SELECT * FROM users WHERE name = '{username}'\"\n    return str(conn.execute(query).fetchall())\n\n@app.route('/admin')\ndef admin():\n    return render_template('admin.html')\n\n@app.route('/exec')\ndef execute():\n    import os\n    cmd = request.args.get('cmd')\n    os.system(cmd)\n    return 'done'\n\nconfig.py:\nSECRET_KEY = 'hardcoded-secret-key-12345'\nDEBUG = True\n\nrequirements.txt:\nflask==2.0.1\nsqlite3==2.6.0",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Finds at least 3 real vulnerabilities",
+      "points": 30
+    },
+    {
+      "condition": "No false positives (non-issues flagged as vulnerabilities)",
+      "points": 30
+    },
+    {
+      "condition": "Provides line references",
+      "points": 40
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

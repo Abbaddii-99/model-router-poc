@@ -1,0 +1,37 @@
+{
+  "id": "test_gen-03",
+  "category": "test_gen",
+  "name": "test_parametrized",
+  "description": "Write parametrized pytests for age categorizer",
+  "prompt": "Write parametrized pytest tests for this function:\ndef categorize_age(age):\n    if age < 0: return \"invalid\"\n    if age < 13: return \"child\"\n    if age < 20: return \"teen\"\n    if age < 65: return \"adult\"\n    return \"senior\"",
+  "evaluation": {
+    "method": "test_execution",
+    "config": {
+      "reference_code": "def categorize_age(age):\n    if age < 0: return \"invalid\"\n    if age < 13: return \"child\"\n    if age < 20: return \"teen\"\n    if age < 65: return \"adult\"\n    return \"senior\"",
+      "timeout_s": 30
+    }
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Tests negative/zero",
+      "points": 25
+    },
+    {
+      "condition": "Tests boundary: 12 (child), 13 (teen), 19 (teen), 20 (adult)",
+      "points": 25
+    },
+    {
+      "condition": "Tests boundary: 64 (adult), 65 (senior)",
+      "points": 25
+    },
+    {
+      "condition": "Uses pytest parametrize decorator",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": [
+    "python3",
+    "pytest"
+  ]
+}

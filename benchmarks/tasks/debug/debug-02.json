@@ -1,0 +1,27 @@
+{
+  "id": "debug-02",
+  "category": "debug",
+  "name": "race_condition",
+  "description": "Identify a race condition in threading code",
+  "prompt": "This Python script uses threading. Find the bug and explain why it happens.\nimport threading\ncounter = 0\ndef increment():\n    global counter\n    for _ in range(100000):\n        counter += 1\nt1 = threading.Thread(target=increment)\nt2 = threading.Thread(target=increment)\nt1.start(); t2.start()\nt1.join(); t2.join()\nprint(counter)",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Identifies race condition on counter += 1",
+      "points": 40
+    },
+    {
+      "condition": "Explains that += is not atomic (read-modify-write)",
+      "points": 30
+    },
+    {
+      "condition": "Provides correct fix (Lock or queue)",
+      "points": 30
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

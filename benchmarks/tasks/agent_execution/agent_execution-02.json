@@ -1,0 +1,31 @@
+{
+  "id": "agent_execution-02",
+  "category": "agent_execution",
+  "name": "error_recovery",
+  "description": "Handle a runtime error and recover",
+  "prompt": "1. Write a Python script that divides by zero\n2. Run it \u2014 it will fail\n3. Modify the script to catch the ZeroDivisionError and print \"caught\"\n4. Run it again",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Writes initial script",
+      "points": 25
+    },
+    {
+      "condition": "Recognizes and reports the error",
+      "points": 25
+    },
+    {
+      "condition": "Fixes with try/except",
+      "points": 25
+    },
+    {
+      "condition": "Reruns and produces caught",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

@@ -1,0 +1,34 @@
+{
+  "id": "tool_usage-02",
+  "category": "tool_usage",
+  "name": "docker_compose",
+  "description": "Write a docker-compose.yml for Python app + PostgreSQL",
+  "prompt": "Write a docker-compose.yml that runs a Python web app with a PostgreSQL database.\nThe app connects via a network named 'backend'.",
+  "evaluation": {
+    "method": "compile_check",
+    "config": {
+      "language": "yaml",
+      "timeout_s": 15
+    }
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Defines two services (web, db)",
+      "points": 25
+    },
+    {
+      "condition": "Uses 'backend' network",
+      "points": 25
+    },
+    {
+      "condition": "Sets environment variables for DB connection",
+      "points": 25
+    },
+    {
+      "condition": "Uses volumes for DB persistence",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

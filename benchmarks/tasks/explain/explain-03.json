@@ -1,0 +1,27 @@
+{
+  "id": "explain-03",
+  "category": "explain",
+  "name": "explain_race_condition",
+  "description": "Explain data race with code example and fix",
+  "prompt": "Explain what a data race is in concurrent programming.\nShow a problematic code example and its fix.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Defines data race (unsynchronized concurrent access to shared memory)",
+      "points": 30
+    },
+    {
+      "condition": "Shows problematic code",
+      "points": 30
+    },
+    {
+      "condition": "Shows fix (Lock, Channel, or Atomic)",
+      "points": 40
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

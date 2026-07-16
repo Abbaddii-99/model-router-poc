@@ -1,0 +1,27 @@
+{
+  "id": "tool_usage-01",
+  "category": "tool_usage",
+  "name": "git_bisect",
+  "description": "Explain how to use git bisect",
+  "prompt": "How do you use git bisect to find the commit that introduced a bug?\nProvide the exact commands.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "git bisect start + git bisect bad + git bisect good <commit>",
+      "points": 30
+    },
+    {
+      "condition": "Explains binary search process",
+      "points": 30
+    },
+    {
+      "condition": "Includes git bisect run for automated testing",
+      "points": 40
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

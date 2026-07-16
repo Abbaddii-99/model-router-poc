@@ -1,0 +1,27 @@
+{
+  "id": "code_review-02",
+  "category": "code_review",
+  "name": "memory_leak",
+  "description": "Review Node.js code for memory issues",
+  "prompt": "Review this Node.js code for performance issues:\napp.get('/data', (req, res) => {\n    const bigData = [];\n    for (let i = 0; i < 1000000; i++) {\n        bigData.push({ id: i, data: 'x'.repeat(1000) });\n    }\n    res.json(bigData);\n});",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Identifies: loads all data into memory before responding",
+      "points": 40
+    },
+    {
+      "condition": "Recommends pagination or streaming",
+      "points": 30
+    },
+    {
+      "condition": "Notes: response size will be ~1GB, impractical",
+      "points": 30
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

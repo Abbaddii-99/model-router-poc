@@ -1,0 +1,31 @@
+{
+  "id": "arch_design-03",
+  "category": "arch_design",
+  "name": "task_queue",
+  "description": "Design a durable task queue system",
+  "prompt": "Design a task queue system for background job processing.\nRequirements: durable, at-least-once delivery, supports delayed jobs.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Proposes message broker (Redis, RabbitMQ, SQS)",
+      "points": 25
+    },
+    {
+      "condition": "Explains durability (disk persistence, acknowledgements)",
+      "points": 25
+    },
+    {
+      "condition": "Handles at-least-once (redelivery on failure without ack)",
+      "points": 25
+    },
+    {
+      "condition": "Delayed jobs via TTL or scheduled delivery",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

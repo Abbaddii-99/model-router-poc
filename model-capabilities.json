@@ -1,64 +1,32 @@
 {
   "models": [
     {
-      "name": "Big Pickle",
-      "capabilities": {
-        "qa": null,
-        "summarization": null,
-        "code": null,
-        "reasoning": null,
-        "creativity": null
-      }
-    },
-    {
       "name": "DeepSeek V4 Flash Free",
-      "capabilities": {
-        "qa": null,
-        "summarization": null,
-        "code": null,
-        "reasoning": null,
-        "creativity": null
-      }
-    },
-    {
-      "name": "Hy3 Free",
-      "capabilities": {
-        "qa": null,
-        "summarization": null,
-        "code": null,
-        "reasoning": null,
-        "creativity": null
-      }
-    },
-    {
-      "name": "MiMo V2.5 Free",
-      "capabilities": {
-        "qa": null,
-        "summarization": null,
-        "code": null,
-        "reasoning": null,
-        "creativity": null
-      }
-    },
-    {
-      "name": "Nemotron 3 Ultra Free",
-      "capabilities": {
-        "qa": null,
-        "summarization": null,
-        "code": null,
-        "reasoning": null,
-        "creativity": null
-      }
-    },
-    {
-      "name": "North Mini Code Free",
-      "capabilities": {
-        "qa": null,
-        "summarization": null,
-        "code": null,
-        "reasoning": null,
-        "creativity": null
-      }
+      "version": "benchmark_2026-07-15",
+      "provider": "file_provider",
+      "temperature": 0.0,
+      "run_id": "2026-07-15_benchmark_v1",
+      "scores": {
+        "agent_execution": 41.7,
+        "arch_design": 91.7,
+        "code_gen": 76.7,
+        "code_review": 86.7,
+        "debug": 100.0,
+        "decision_making": 48.3,
+        "doc_gen": 30.0,
+        "evaluation": 91.7,
+        "explain": 80.0,
+        "long_context": 46.7,
+        "plan": 83.3,
+        "refactor": 41.7,
+        "research": 100.0,
+        "test_gen": 0.0,
+        "tool_usage": 56.7
+      },
+      "overall": 65.0,
+      "total_tasks": 45,
+      "tasks_passed": 29,
+      "updated_at": "2026-07-15T16:00:00Z"
     }
   ]
 }

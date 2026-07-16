@@ -1,0 +1,23 @@
+{
+  "id": "agent_execution-03",
+  "category": "agent_execution",
+  "name": "follow_constraints",
+  "description": "Print 1-10 without using loops",
+  "prompt": "Write a Python script that:\n- Prints numbers 1 to 10\n- Does NOT use a for loop\n- Does NOT use a while loop\n- Does NOT use range()\n- Must be a single expression",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Satisfies all constraints",
+      "points": 50
+    },
+    {
+      "condition": "Produces correct output",
+      "points": 50
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

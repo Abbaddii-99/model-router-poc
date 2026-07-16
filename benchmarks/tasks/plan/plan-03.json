@@ -1,0 +1,31 @@
+{
+  "id": "plan-03",
+  "category": "plan",
+  "name": "plan_ci_pipeline",
+  "description": "Design CI pipeline for Python project",
+  "prompt": "Design a CI pipeline for a Python project with:\n- linting, type checking, unit tests, integration tests, deployment to PyPI",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Specifies runner (GitHub Actions, GitLab CI)",
+      "points": 25
+    },
+    {
+      "condition": "Lists stages in correct order (lint \u2192 typecheck \u2192 unit \u2192 integration \u2192 deploy)",
+      "points": 25
+    },
+    {
+      "condition": "Includes caching and parallelization",
+      "points": 25
+    },
+    {
+      "condition": "Conditional deploy (only on tag)",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

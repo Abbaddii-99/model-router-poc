@@ -1,0 +1,31 @@
+{
+  "id": "arch_design-02",
+  "category": "arch_design",
+  "name": "rate_limiter",
+  "description": "Design a distributed rate limiter",
+  "prompt": "Design a rate limiter for a public API. Support:\n- 100 requests/minute per user\n- 1000 requests/hour per user\n- Distributed system (multiple servers)",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Chooses algorithm (token bucket, sliding window, etc.)",
+      "points": 25
+    },
+    {
+      "condition": "Handles distributed case (Redis, or consistent hashing)",
+      "points": 25
+    },
+    {
+      "condition": "Considers race conditions (atomic operations)",
+      "points": 25
+    },
+    {
+      "condition": "Mentions HTTP 429 response with Retry-After header",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

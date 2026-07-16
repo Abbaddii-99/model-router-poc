@@ -1,0 +1,31 @@
+{
+  "id": "doc_gen-02",
+  "category": "doc_gen",
+  "name": "docstring",
+  "description": "Write a Google-style docstring",
+  "prompt": "Write a Google-style docstring for this function:\ndef merge_dicts(d1, d2, strategy=\"overwrite\"):\n    ...",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Documents all 3 parameters with types",
+      "points": 25
+    },
+    {
+      "condition": "Documents return value",
+      "points": 25
+    },
+    {
+      "condition": "Documents strategy options (overwrite, skip, recursive)",
+      "points": 25
+    },
+    {
+      "condition": "Includes example in docstring",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

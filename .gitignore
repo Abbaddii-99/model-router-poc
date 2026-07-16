@@ -1,0 +1,13 @@
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Benchmark outputs (regenerated each run)
+benchmarks/output/
+
+# Legacy result file (superseded by benchmarks/output/)
+benchmark-results.json
+
+# OS artifacts
+.DS_Store
+Thumbs.db

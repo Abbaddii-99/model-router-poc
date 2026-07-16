@@ -1,0 +1,31 @@
+{
+  "id": "arch_design-01",
+  "category": "arch_design",
+  "name": "url_shortener",
+  "description": "Design a URL shortener service",
+  "prompt": "Design a URL shortener service (like bit.ly). Describe:\n1. Data model\n2. API endpoints\n3. How to generate short codes\n4. How to handle 10B+ URLs",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Data model includes id, short_code, long_url, created_at",
+      "points": 25
+    },
+    {
+      "condition": "API: POST /shorten, GET /{code}",
+      "points": 25
+    },
+    {
+      "condition": "Short code generation: base62 encoding of auto-increment ID or hash",
+      "points": 25
+    },
+    {
+      "condition": "Mentions at least one scaling strategy (sharding, cache, CDN)",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

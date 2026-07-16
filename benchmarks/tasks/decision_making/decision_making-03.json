@@ -1,0 +1,31 @@
+{
+  "id": "decision_making-03",
+  "category": "decision_making",
+  "name": "buy_vs_build",
+  "description": "Buy vs build decision for auth system",
+  "prompt": "You need an authentication system. Should you build it in-house or use Auth0?\nRequirements: 5 social login providers, 10K users, budget $500/month.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Estimates cost of building (developer time, maintenance)",
+      "points": 25
+    },
+    {
+      "condition": "Estimates cost of Auth0 (free tier covers 7K, paid beyond)",
+      "points": 25
+    },
+    {
+      "condition": "Makes recommendation with numerical reasoning",
+      "points": 25
+    },
+    {
+      "condition": "Considers lock-in and compliance",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

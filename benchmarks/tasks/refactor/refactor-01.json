@@ -1,0 +1,27 @@
+{
+  "id": "refactor-01",
+  "category": "refactor",
+  "name": "extract_method",
+  "description": "Extract discount logic into separate function",
+  "prompt": "Refactor this function by extracting the discount logic into a separate function:\ndef calculate_total(items):\n    total = 0\n    for item in items:\n        total += item['price']\n    if total > 100:\n        total *= 0.9\n    elif total > 50:\n        total *= 0.95\n    return total",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Extracted apply_discount(total) function",
+      "points": 50
+    },
+    {
+      "condition": "Original function calls the extracted function",
+      "points": 25
+    },
+    {
+      "condition": "Preserves exact behavior (same inputs \u2192 same outputs)",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

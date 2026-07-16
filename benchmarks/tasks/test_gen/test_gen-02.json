@@ -1,0 +1,41 @@
+{
+  "id": "test_gen-02",
+  "category": "test_gen",
+  "name": "test_stack",
+  "description": "Write pytest tests for a Stack class",
+  "prompt": "Write pytest tests for a Stack class with push, pop, peek, is_empty, and size methods.",
+  "evaluation": {
+    "method": "test_execution",
+    "config": {
+      "reference_code": "class Stack:\n    def __init__(self):\n        self._items = []\n    def push(self, item):\n        self._items.append(item)\n    def pop(self):\n        if self.is_empty():\n            raise IndexError('pop from empty stack')\n        return self._items.pop()\n    def peek(self):\n        if self.is_empty():\n            raise IndexError('peek from empty stack')\n        return self._items[-1]\n    def is_empty(self):\n        return len(self._items) == 0\n    def size(self):\n        return len(self._items)",
+      "timeout_s": 30
+    }
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Tests push and pop single element",
+      "points": 20
+    },
+    {
+      "condition": "Tests LIFO order",
+      "points": 20
+    },
+    {
+      "condition": "Tests pop on empty stack raises exception",
+      "points": 20
+    },
+    {
+      "condition": "Tests peek without removal",
+      "points": 20
+    },
+    {
+      "condition": "Tests size and is_empty",
+      "points": 20
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": [
+    "python3",
+    "pytest"
+  ]
+}

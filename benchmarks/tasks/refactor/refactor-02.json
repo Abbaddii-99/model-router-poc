@@ -1,0 +1,31 @@
+{
+  "id": "refactor-02",
+  "category": "refactor",
+  "name": "rename_variables",
+  "description": "Rename variables for readability",
+  "prompt": "Rename all variables in this function for readability:\ndef f(x, y):\n    a = []\n    for b in y:\n        if b[1] > x:\n            a.append(b[0])\n    return a",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "x \u2192 threshold or similar",
+      "points": 25
+    },
+    {
+      "condition": "y \u2192 items or similar",
+      "points": 25
+    },
+    {
+      "condition": "a \u2192 result or similar",
+      "points": 25
+    },
+    {
+      "condition": "b \u2192 meaningful name reflecting element structure",
+      "points": 25
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "tool_usage-03",
+  "category": "tool_usage",
+  "name": "jq_usage",
+  "description": "Extract usernames from JSON using jq",
+  "prompt": "Using jq, extract all usernames from this JSON array:\n[{\"user\": {\"name\": \"alice\", \"id\": 1}}, {\"user\": {\"name\": \"bob\", \"id\": 2}}]",
+  "evaluation": {
+    "method": "regex_assert",
+    "config": {
+      "patterns": [
+        {
+          "pattern": "jq.*\\[\\]\\.user\\.name|jq.*\\..*\\.name",
+          "description": "jq filter pattern",
+          "case_insensitive": false,
+          "multiline": false,
+          "dotall": false
+        }
+      ],
+      "must_match_all": false,
+      "min_matches": 1
+    }
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Correct jq filter: jq '.[].user.name' or equivalent",
+      "points": 100
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

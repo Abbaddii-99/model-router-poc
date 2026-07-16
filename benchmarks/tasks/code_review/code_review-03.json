@@ -1,0 +1,27 @@
+{
+  "id": "code_review-03",
+  "category": "code_review",
+  "name": "missing_error_handling",
+  "description": "Review Python code for error handling issues",
+  "prompt": "Review this Python code for error handling issues:\ndef read_config(path):\n    with open(path) as f:\n        return json.load(f)\n\ndef main():\n    config = read_config(\"config.json\")\n    print(config[\"database\"][\"host\"])",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "FileNotFoundError not handled",
+      "points": 30
+    },
+    {
+      "condition": "JSONDecodeError not handled",
+      "points": 30
+    },
+    {
+      "condition": "KeyError on nested access not handled",
+      "points": 40
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

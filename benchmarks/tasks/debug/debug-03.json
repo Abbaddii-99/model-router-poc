@@ -1,0 +1,23 @@
+{
+  "id": "debug-03",
+  "category": "debug",
+  "name": "infinite_loop",
+  "description": "Find the bug in a search function",
+  "prompt": "Find the bug in this function and fix it:\ndef find_item(lst, target):\n    i = 0\n    while i < len(lst):\n        if lst[i] == target:\n            return i\n        else:\n            i += 1\n    return -1",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Correctly states there is no bug (code is correct)",
+      "points": 50
+    },
+    {
+      "condition": "Explains that it terminates because i always increments",
+      "points": 50
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

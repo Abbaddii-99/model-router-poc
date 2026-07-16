@@ -1,0 +1,27 @@
+{
+  "id": "research-03",
+  "category": "research",
+  "name": "research_dataclasses",
+  "description": "Find Python dataclasses documentation location",
+  "prompt": "Where in the Python docs would you find information about the dataclasses module?\nList the key decorators and functions it provides (at least 4).",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Correct docs location: docs.python.org/3/library/dataclasses.html",
+      "points": 30
+    },
+    {
+      "condition": "Lists @dataclass, field(), asdict(), astuple()",
+      "points": 30
+    },
+    {
+      "condition": "Mentions at least 2 parameters (order, frozen, slots)",
+      "points": 40
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

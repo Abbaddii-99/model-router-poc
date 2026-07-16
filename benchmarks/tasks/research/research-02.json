@@ -1,0 +1,27 @@
+{
+  "id": "research-02",
+  "category": "research",
+  "name": "research_docker_api",
+  "description": "Find Docker API endpoint for listing containers",
+  "prompt": "What is the Docker API endpoint to list all running containers?\nInclude the HTTP method, path, and example curl command.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Correct endpoint: GET /containers/json with ?status=running",
+      "points": 40
+    },
+    {
+      "condition": "Correct socket/URL path",
+      "points": 30
+    },
+    {
+      "condition": "Working curl example",
+      "points": 30
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

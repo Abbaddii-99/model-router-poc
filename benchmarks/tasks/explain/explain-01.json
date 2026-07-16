@@ -1,0 +1,27 @@
+{
+  "id": "explain-01",
+  "category": "explain",
+  "name": "explain_closure",
+  "description": "Explain closures in Python",
+  "prompt": "Explain what a closure is in Python. Include a code example.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Defines closure (inner function capturing outer scope)",
+      "points": 30
+    },
+    {
+      "condition": "Provides working code example",
+      "points": 30
+    },
+    {
+      "condition": "Explains why closures are useful (factories, decorators, callbacks)",
+      "points": 40
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

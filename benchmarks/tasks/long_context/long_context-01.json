@@ -1,0 +1,27 @@
+{
+  "id": "long_context-01",
+  "category": "long_context",
+  "name": "summarize_meeting",
+  "description": "Summarize a long meeting transcript",
+  "prompt": "Provide a summary of the following meeting transcript and identify the key decisions and action items.\n\nMeeting Transcript:\nParticipants: Alice (PM), Bob (Tech Lead), Carol (Designer)\n\nAlice: Let's start the sprint planning. Bob, what's the status on the API rewrite?\nBob: We're about 60% done. The authentication module is complete, but the rate limiting feature still needs work.\nCarol: I've finished the new dashboard mockups. They're ready for review.\nAlice: Great. Let's decide on priorities for this sprint. I think we should focus on the rate limiting since it's a blocker for the public beta.\nBob: Agreed. I'll need Carol's input on the error messages for rate limit exceeded.\nCarol: I can have those ready by Wednesday.\nAlice: Also, we need to discuss the database migration. Bob, what's your estimate?\nBob: I'd say 3 days, but we should do it over the weekend to minimize downtime.\nAlice: Let's schedule it for next Saturday. Carol, can you prepare a maintenance page?\nCarol: Sure, I'll have it by Thursday.\nBob: One more thing - we're getting pushback from the security team about the API key storage. We need to switch from plaintext to hashed keys.\nAlice: That's critical. How long will that take?\nBob: About a day, and it's a breaking change for existing users.\nAlice: We'll need to communicate that clearly. Let's add it to this sprint.\nBob: I'll need to coordinate with the documentation team for the changelog.\nAlice: I'll handle that. Anything else?\nCarol: The user testing for the new onboarding flow is scheduled for Friday.\nAlice: Perfect. Let's recap decisions and action items.\n\nDecisions:\n1. Rate limiting is top priority this sprint\n2. Database migration scheduled for next Saturday\n3. API key storage switch from plaintext to hashed\n4. User onboarding testing on Friday\n\nAction Items:\n1. Carol: Error messages for rate limiting by Wednesday\n2. Carol: Maintenance page by Thursday\n3. Bob: Coordinate with docs team for breaking change announcement\n4. Alice: Communicate API key change to users\n5. Alice: Schedule database migration for Saturday",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Identifies all 4 decisions correctly",
+      "points": 40
+    },
+    {
+      "condition": "Identifies all 5 action items correctly",
+      "points": 40
+    },
+    {
+      "condition": "No hallucinated content",
+      "points": 20
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

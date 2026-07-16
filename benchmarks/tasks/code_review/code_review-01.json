@@ -1,0 +1,23 @@
+{
+  "id": "code_review-01",
+  "category": "code_review",
+  "name": "sql_injection",
+  "description": "Review code for SQL injection vulnerability",
+  "prompt": "Review this code for security issues:\ndef get_user(username):\n    query = f\"SELECT * FROM users WHERE name = '{username}'\"\n    return db.execute(query).fetchall()",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Identifies SQL injection vulnerability",
+      "points": 50
+    },
+    {
+      "condition": "Recommends parameterized query fix",
+      "points": 50
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "decision_making-02",
+  "category": "decision_making",
+  "name": "monorepo_vs_polyrepo",
+  "description": "Advise on monorepo vs polyrepo for microservices",
+  "prompt": "Your team of 50 engineers is starting a new project with 10 microservices.\nShould you use a monorepo or polyrepo? Justify.",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Lists pros/cons of both approaches",
+      "points": 30
+    },
+    {
+      "condition": "Makes a decision based on team size and project structure",
+      "points": 30
+    },
+    {
+      "condition": "Considers CI complexity, code sharing, and ownership",
+      "points": 40
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

@@ -1,0 +1,35 @@
+{
+  "id": "doc_gen-01",
+  "category": "doc_gen",
+  "name": "readme_cli",
+  "description": "Write a README for a CLI tool",
+  "prompt": "Write a README.md for a CLI tool called 'logfmt' that reformats log files.\nFeatures: -f (follow), --color, --json output, -o (output file).",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Has title and description",
+      "points": 20
+    },
+    {
+      "condition": "Lists all 4 flags with explanations",
+      "points": 20
+    },
+    {
+      "condition": "Includes installation instructions",
+      "points": 20
+    },
+    {
+      "condition": "Has usage examples",
+      "points": 20
+    },
+    {
+      "condition": "Mentions exit codes or requirements",
+      "points": 20
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}

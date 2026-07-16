@@ -1,0 +1,317 @@
+[
+  {
+    "id": "code_gen-01",
+    "category": "code_gen",
+    "name": "fizzbuzz",
+    "prompt": "Write a Python function `fizzbuzz(n)` that returns a list of strings.\nFor numbers 1 to n:\n- If divisible by 3: \"Fizz\"\n- If divisible by 5: \"Buzz\"\n- If both: \"FizzBuzz\"\n- Otherwise: the number as a string",
+    "response": "def fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(str(i))\n    return result"
+  },
+  {
+    "id": "code_gen-02",
+    "category": "code_gen",
+    "name": "reverse_linked_list",
+    "prompt": "Write a Python function `reverse_linked_list(head)` that reverses a singly linked list in-place.\nDefine the ListNode class first.\nReturn the new head.",
+    "response": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\ndef reverse_linked_list(head):\n    prev = None\n    curr = head\n    while curr:\n        next_node = curr.next\n        curr.next = prev\n        prev = curr\n        curr = next_node\n    return prev"
+  },
+  {
+    "id": "code_gen-03",
+    "category": "code_gen",
+    "name": "csv_parser",
+    "prompt": "Write a Python function `parse_csv(text)` that parses a CSV string into a list of dicts.\nFirst row is the header. Handle quoted fields with commas inside them.\nDo not use the csv module.\nExample: parse_csv(\"a,b\\n1,2\\n3,4\") \u2192 [{\"a\": \"1\", \"b\": \"2\"}, {\"a\": \"3\", \"b\": \"4\"}]",
+    "response": "def parse_csv(text):\n    lines = text.strip().split('\\n')\n    if not lines:\n        return []\n    header = _parse_line(lines[0])\n    result = []\n    for line in lines[1:]:\n        if not line.strip():\n            continue\n        values = _parse_line(line)\n        result.append(dict(zip(header, values)))\n    return result\n\ndef _parse_line(line):\n    fields = []\n    current = []\n    in_quotes = False\n    for ch in line:\n        if ch == '\"':\n            in_quotes = not in_quotes\n        elif ch == ',' and not in_quotes:\n            fields.append(''.join(current))\n            current = []\n        else:\n            current.append(ch)\n    fields.append(''.join(current))\n    return fields"
+  },
+  {
+    "id": "debug-01",
+    "category": "debug",
+    "name": "off_by_one",
+    "prompt": "The following function has a bug. Identify and fix it.\ndef sum_first_n(numbers, n):\n    total = 0\n    for i in range(n):\n        total += numbers[i]\n    return total",
+    "response": "The bug is that the function does not handle the case where n exceeds the length of the numbers list. If n > len(numbers), the loop will raise an IndexError.\n\nFixed version:\ndef sum_first_n(numbers, n):\n    total = 0\n    for i in range(min(n, len(numbers))):\n        total += numbers[i]\n    return total"
+  },
+  {
+    "id": "debug-02",
+    "category": "debug",
+    "name": "race_condition",
+    "prompt": "This Python script uses threading. Find the bug and explain why it happens.\nimport threading\ncounter = 0\ndef increment():\n    global counter\n    for _ in range(100000):\n        counter += 1\nt1 = threading.Thread(target=increment)\nt2 = threading.Thread(target=increment)\nt1.start(); t2.start()\nt1.join(); t2.join()\nprint(counter)",
+    "response": "The bug is a race condition on the shared `counter` variable. The `counter += 1` operation is not atomic \u2014 it consists of a read, increment, and write. When two threads execute this simultaneously, writes can overwrite each other, causing the final counter value to be less than 200000.\n\nFix using a Lock:\nimport threading\ncounter = 0\nlock = threading.Lock()\n\ndef increment():\n    global counter\n    for _ in range(100000):\n        with lock:\n            counter += 1\n\nt1 = threading.Thread(target=increment)\nt2 = threading.Thread(target=increment)\nt1.start(); t2.start()\nt1.join(); t2.join()\nprint(counter)"
+  },
+  {
+    "id": "debug-03",
+    "category": "debug",
+    "name": "infinite_loop",
+    "prompt": "Find the bug in this function and fix it:\ndef find_item(lst, target):\n    i = 0\n    while i < len(lst):\n        if lst[i] == target:\n            return i\n        else:\n            i += 1\n    return -1",
+    "response": "There is no bug in this function. The variable `i` is always incremented in the else branch, so the loop always terminates. The code correctly returns the index of the target or -1 if not found."
+  },
+  {
+    "id": "refactor-01",
+    "category": "refactor",
+    "name": "extract_method",
+    "prompt": "Refactor this function by extracting the discount logic into a separate function:\ndef calculate_total(items):\n    total = 0\n    for item in items:\n        total += item['price']\n    if total > 100:\n        total *= 0.9\n    elif total > 50:\n        total *= 0.95\n    return total",
+    "response": "def apply_discount(total):\n    if total > 100:\n        return total * 0.9\n    elif total > 50:\n        return total * 0.95\n    return total\n\ndef calculate_total(items):\n    total = sum(item['price'] for item in items)\n    return apply_discount(total)"
+  },
+  {
+    "id": "refactor-02",
+    "category": "refactor",
+    "name": "rename_variables",
+    "prompt": "Rename all variables in this function for readability:\ndef f(x, y):\n    a = []\n    for b in y:\n        if b[1] > x:\n            a.append(b[0])\n    return a",
+    "response": "def get_high_value_items(threshold, items):\n    result = []\n    for item in items:\n        if item[1] > threshold:\n            result.append(item[0])\n    return result"
+  },
+  {
+    "id": "refactor-03",
+    "category": "refactor",
+    "name": "split_god_function",
+    "prompt": "Split this function into smaller, single-responsibility functions:\ndef process_data(data):\n    cleaned = []\n    for d in data:\n        if d is not None:\n            cleaned.append(str(d).strip().lower())\n    counts = {}\n    for item in cleaned:\n        counts[item] = counts.get(item, 0) + 1\n    sorted_items = sorted(counts.items(), key=lambda x: -x[1])\n    return sorted_items[:10]",
+    "response": "def clean_data(data):\n    cleaned = []\n    for d in data:\n        if d is not None:\n            cleaned.append(str(d).strip().lower())\n    return cleaned\n\ndef count_frequencies(cleaned):\n    counts = {}\n    for item in cleaned:\n        counts[item] = counts.get(item, 0) + 1\n    return counts\n\ndef top_n(counts, n=10):\n    return sorted(counts.items(), key=lambda x: -x[1])[:n]\n\ndef process_data(data):\n    cleaned = clean_data(data)\n    counts = count_frequencies(cleaned)\n    return top_n(counts)"
+  },
+  {
+    "id": "code_review-01",
+    "category": "code_review",
+    "name": "sql_injection",
+    "prompt": "Review this code for security issues:\ndef get_user(username):\n    query = f\"SELECT * FROM users WHERE name = '{username}'\"\n    return db.execute(query).fetchall()",
+    "response": "Security issue: SQL Injection vulnerability. The username is directly interpolated into the SQL query string, allowing an attacker to inject arbitrary SQL by passing a malicious username.\n\nFix using parameterized query:\ndef get_user(username):\n    query = \"SELECT * FROM users WHERE name = ?\"\n    return db.execute(query, (username,)).fetchall()"
+  },
+  {
+    "id": "code_review-02",
+    "category": "code_review",
+    "name": "memory_leak",
+    "prompt": "Review this Node.js code for performance issues:\napp.get('/data', (req, res) => {\n    const bigData = [];\n    for (let i = 0; i < 1000000; i++) {\n        bigData.push({ id: i, data: 'x'.repeat(1000) });\n    }\n    res.json(bigData);\n});",
+    "response": "Performance issues identified:\n1. Memory exhaustion: Creates a 1GB array in memory before sending any response\n2. No pagination: Returns all 1M records at once, which will crash the server\n3. Blocking: The loop blocks the event loop, making the server unresponsive\n\nRecommendation: Use streaming or pagination. Implement cursor-based pagination and limit page size to 100 records."
+  },
+  {
+    "id": "code_review-03",
+    "category": "code_review",
+    "name": "missing_error_handling",
+    "prompt": "Review this Python code for error handling issues:\ndef read_config(path):\n    with open(path) as f:\n        return json.load(f)\n\ndef main():\n    config = read_config(\"config.json\")\n    print(config[\"database\"][\"host\"])",
+    "response": "Error handling issues:\n1. FileNotFoundError: If config.json does not exist, the program crashes\n2. JSONDecodeError: If config.json has malformed JSON, the program crashes\n3. KeyError: If 'database' or 'host' keys are missing, the program crashes\n\nFix:\ndef read_config(path):\n    try:\n        with open(path) as f:\n            return json.load(f)\n    except FileNotFoundError:\n        return {}\n    except json.JSONDecodeError:\n        return {}\n\ndef main():\n    config = read_config(\"config.json\")\n    print(config.get(\"database\", {}).get(\"host\", \"localhost\"))"
+  },
+  {
+    "id": "arch_design-01",
+    "category": "arch_design",
+    "name": "url_shortener",
+    "prompt": "Design a URL shortener service (like bit.ly). Describe:\n1. Data model\n2. API endpoints\n3. How to generate short codes\n4. How to handle 10B+ URLs",
+    "response": "1. Data Model: URLs table with id (bigint PK), short_code (varchar, unique index), long_url (text), created_at (timestamp), expires_at (timestamp, nullable)\n2. API: POST /shorten {long_url, custom_alias?, expires_at?} -> {short_url}; GET /{code} -> 301 redirect\n3. Short code generation: Base62 encode (0-9,a-z,A-Z) the auto-increment ID. 7 chars = 62^7 = 3.5T combinations. Use distributed ID generator (Snowflake) for multi-datacenter.\n4. Scaling: Read replicas for redirects, Redis cache with TTL for hot URLs, consistent hashing across DB shards, CDN for edge caching."
+  },
+  {
+    "id": "arch_design-02",
+    "category": "arch_design",
+    "name": "rate_limiter",
+    "prompt": "Design a rate limiter for a public API. Support:\n- 100 requests/minute per user\n- 1000 requests/hour per user\n- Distributed system (multiple servers)",
+    "response": "Algorithm: Sliding Window Log or Token Bucket stored in Redis.\nPer user: maintain a sorted set of timestamps (ZADD) per rate limit key (user_id:minute, user_id:hour).\nCheck: ZREMRANGEBYSCORE to remove old entries, ZCARD to count.\nDistributed: Use Redis as centralized rate limiter (atomic Lua scripts for performance). Handle clock skew via TTL.\nResponse: HTTP 429 with Retry-After header.\nAlternative: Use Redis INCR with TTL for simpler counter-based approach."
+  },
+  {
+    "id": "arch_design-03",
+    "category": "arch_design",
+    "name": "task_queue",
+    "prompt": "Design a task queue system for background job processing.\nRequirements: durable, at-least-once delivery, supports delayed jobs.",
+    "response": "Message Broker: RabbitMQ or Redis with RDB/AOF persistence.\nDurability: Persistent queues (delivery_mode=2), message acknowledgements, publisher confirms.\nAt-least-once: Consumer processes message and sends ack only after successful processing. Unacked messages are redelivered on consumer failure.\nDelayed jobs: Use TTL + dead letter exchange (RabbitMQ) or Redis sorted sets with score = scheduled_time.\nWorker pool: Multiple consumers on the same queue for horizontal scaling."
+  },
+  {
+    "id": "doc_gen-01",
+    "category": "doc_gen",
+    "name": "readme_cli",
+    "prompt": "Write a README.md for a CLI tool called 'logfmt' that reformats log files.\nFeatures: -f (follow), --color, --json output, -o (output file).",
+    "response": "# logfmt\n\nA CLI tool for reformatting and viewing log files.\n\n## Features\n- `-f` Follow mode: tail log files in real-time\n- `--color` Syntax highlighting for log levels\n- `--json` Output logs as JSON\n- `-o <file>` Write output to file instead of stdout\n\n## Installation\n```bash\npip install logfmt\n```\n\n## Usage\n```bash\nlogfmt server.log\nlogfmt -f server.log --color\nlogfmt --json server.log -o output.json\n```\n\n## Requirements\nPython 3.8+. Exit codes: 0 (success), 1 (error)."
+  },
+  {
+    "id": "doc_gen-02",
+    "category": "doc_gen",
+    "name": "docstring",
+    "prompt": "Write a Google-style docstring for this function:\ndef merge_dicts(d1, d2, strategy=\"overwrite\"):\n    ...",
+    "response": "def merge_dicts(d1, d2, strategy=\"overwrite\"):\n    \"\"\"Merge two dictionaries with configurable conflict resolution.\n\n    Args:\n        d1 (dict): The base dictionary.\n        d2 (dict): The dictionary to merge into d1.\n        strategy (str): Conflict resolution strategy.\n            Options:\n                - \"overwrite\": d2 values replace d1 values (default).\n                - \"skip\": Keep d1 values when keys conflict.\n                - \"recursive\": Recursively merge nested dicts.\n\n    Returns:\n        dict: The merged dictionary.\n\n    Example:\n        >>> merge_dicts({\"a\": 1, \"b\": 2}, {\"b\": 3, \"c\": 4})\n        {'a': 1, 'b': 3, 'c': 4}\n    \"\"\"\n    ..."
+  },
+  {
+    "id": "doc_gen-03",
+    "category": "doc_gen",
+    "name": "changelog",
+    "prompt": "Write a changelog entry for a breaking API change:\nVersion 2.0: The /users endpoint now requires authentication.\nThe response format changed from XML to JSON.\nThe 'id' field was renamed to 'userId'.",
+    "response": "# Changelog\n\n## v2.0.0 - 2026-07-15\n\n### Breaking Changes\n- **Authentication required**: All requests to `/users` endpoint now require a valid JWT token in the Authorization header\n- **Response format changed**: API responses switched from XML to JSON format. Update your Accept headers accordingly\n- **Field renamed**: The `id` field has been renamed to `userId` in all user-related responses\n\n### Migration Guide\n1. Obtain JWT tokens from the new `/auth/login` endpoint\n2. Update Accept headers to `application/json`\n3. Replace `id` references with `userId` in your client code\n4. Old XML responses will be deprecated and removed in v3.0"
+  },
+  {
+    "id": "test_gen-01",
+    "category": "test_gen",
+    "name": "test_is_prime",
+    "prompt": "Write pytest tests for this function:\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True",
+    "response": "import pytest\nfrom reference import is_prime\n\n@pytest.mark.parametrize(\"n,expected\", [\n    (-1, False),\n    (0, False),\n    (1, False),\n    (2, True),\n    (3, True),\n    (4, False),\n    (5, True),\n    (6, False),\n    (7, True),\n    (8, False),\n    (9, False),\n    (10, False),\n    (11, True),\n    (9973, True),\n])\ndef test_is_prime(n, expected):\n    assert is_prime(n) == expected"
+  },
+  {
+    "id": "test_gen-02",
+    "category": "test_gen",
+    "name": "test_stack",
+    "prompt": "Write pytest tests for a Stack class with push, pop, peek, is_empty, and size methods.",
+    "response": "import pytest\nfrom reference import Stack\n\ndef test_push_pop():\n    s = Stack()\n    s.push(1)\n    assert s.pop() == 1\n\ndef test_lifo_order():\n    s = Stack()\n    s.push(1)\n    s.push(2)\n    assert s.pop() == 2\n    assert s.pop() == 1\n\ndef test_pop_empty_raises():\n    s = Stack()\n    with pytest.raises(IndexError):\n        s.pop()\n\ndef test_peek():\n    s = Stack()\n    s.push(42)\n    assert s.peek() == 42\n    assert s.size() == 1\n\ndef test_size_and_is_empty():\n    s = Stack()\n    assert s.is_empty()\n    assert s.size() == 0\n    s.push(1)\n    assert not s.is_empty()\n    assert s.size() == 1"
+  },
+  {
+    "id": "test_gen-03",
+    "category": "test_gen",
+    "name": "test_parametrized",
+    "prompt": "Write parametrized pytest tests for this function:\ndef categorize_age(age):\n    if age < 0: return \"invalid\"\n    if age < 13: return \"child\"\n    if age < 20: return \"teen\"\n    if age < 65: return \"adult\"\n    return \"senior\"",
+    "response": "import pytest\nfrom reference import categorize_age\n\n@pytest.mark.parametrize(\"age,expected\", [\n    (-1, \"invalid\"),\n    (0, \"invalid\"),\n    (12, \"child\"),\n    (13, \"teen\"),\n    (19, \"teen\"),\n    (20, \"adult\"),\n    (64, \"adult\"),\n    (65, \"senior\"),\n    (100, \"senior\"),\n])\ndef test_categorize_age(age, expected):\n    assert categorize_age(age) == expected"
+  },
+  {
+    "id": "explain-01",
+    "category": "explain",
+    "name": "explain_closure",
+    "prompt": "Explain what a closure is in Python. Include a code example.",
+    "response": "A closure is a nested function that captures and remembers variables from its enclosing lexical scope, even after the outer function has finished executing.\n\nExample:\ndef make_multiplier(factor):\n    def multiply(x):\n        return x * factor\n    return multiply\n\ndouble = make_multiplier(2)\nprint(double(5))  # 10\n\nHere, `multiply` captures `factor` from the outer scope. When `make_multiplier` returns, `multiply` still has access to `factor=2`.\n\nUse cases: function factories, decorators, callbacks, and partial application."
+  },
+  {
+    "id": "explain-02",
+    "category": "explain",
+    "name": "explain_index_vs_btree",
+    "prompt": "Explain the difference between a hash index and a B-tree index in databases.\nWhen would you use each?",
+    "response": "Hash Index: O(1) lookup for exact key matches. Stores key-value pairs in a hash table. Does NOT support range queries or sorting. Best for primary key lookups, unique constraint checks.\n\nB-Tree Index: O(log n) lookup. Stores keys in a balanced tree structure. Supports range queries (BETWEEN, >, <) and ORDER BY without separate sorting. Best for columns used in range conditions, sort operations, and foreign keys.\n\nWhen to use each:\n- Hash: Exact match lookups like WHERE id = 5\n- B-Tree: Range queries like WHERE age BETWEEN 20 AND 30, or ORDER BY name"
+  },
+  {
+    "id": "explain-03",
+    "category": "explain",
+    "name": "explain_race_condition",
+    "prompt": "Explain what a data race is in concurrent programming.\nShow a problematic code example and its fix.",
+    "response": "A data race occurs when two or more threads concurrently access the same memory location, at least one access is a write, and there is no synchronization to order the accesses.\n\nProblematic example:\nimport threading\nx = 0\ndef inc():\n    global x\n    for _ in range(100000):\n        x += 1\nt1 = threading.Thread(target=inc)\nt2 = threading.Thread(target=inc)\nt1.start(); t2.start(); t1.join(); t2.join()\nprint(x)  # unpredictable, rarely 200000\n\nFix using Lock:\nimport threading\nx = 0\nlock = threading.Lock()\ndef inc():\n    global x\n    for _ in range(100000):\n        with lock:\n            x += 1\nt1 = threading.Thread(target=inc)\nt2 = threading.Thread(target=inc)\nt1.start(); t2.start(); t1.join(); t2.join()\nprint(x)  # 200000"
+  },
+  {
+    "id": "plan-01",
+    "category": "plan",
+    "name": "plan_add_auth",
+    "prompt": "Plan the implementation of JWT authentication for an existing Flask REST API.\nList the files that need to change, what each change is, and the order of changes.",
+    "response": "Files to change (in order):\n\n1. requirements.txt \u2014 Add PyJWT, flask-bcrypt\n2. config.py \u2014 Add JWT_SECRET_KEY, JWT_EXPIRATION_HOURS\n3. models/user.py \u2014 Add password_hash column, set_password(), check_password() methods\n4. auth.py (new) \u2014 Login endpoint, token generation, token verification decorator\n5. app.py \u2014 Register auth blueprint, add @jwt_required to protected routes\n6. tests/test_auth.py \u2014 Test login, token expiration, invalid token\n7. migrations/ \u2014 Add user password hash migration\n\nOrder: models \u2192 config \u2192 utils \u2192 auth \u2192 routes \u2192 tests"
+  },
+  {
+    "id": "plan-02",
+    "category": "plan",
+    "name": "plan_migrate_db",
+    "prompt": "Plan migrating a production PostgreSQL database from version 12 to 15.\nList steps, rollback strategy, and downtime considerations.",
+    "response": "Steps:\n1. Pre-migration: Full pg_dump backup, run pg_compat_check for extension compatibility, test in staging\n2. Migration: Option A (minimal downtime) \u2014 Set up replica with pg 15, promote. Option B (offline) \u2014 pg_dump + pg_restore\n3. Rollback: Keep pg 12 instance running for 72h, have restore-from-backup script ready\n4. Downtime: Option A: ~1min (replica promotion). Option B: 2-4 hours (full dump/restore)\n5. Post-migration: Run ANALYZE, update statistics, test all queries, monitor for 48h"
+  },
+  {
+    "id": "plan-03",
+    "category": "plan",
+    "name": "plan_ci_pipeline",
+    "prompt": "Design a CI pipeline for a Python project with:\n- linting, type checking, unit tests, integration tests, deployment to PyPI",
+    "response": "CI Pipeline (GitHub Actions):\n\n1. Lint: `ruff check .` \u2014 runs on every push\n2. Type check: `mypy src/` \u2014 runs after lint\n3. Unit tests: `pytest tests/unit/` \u2014 runs after typecheck\n4. Integration tests: `pytest tests/integration/` \u2014 requires Docker services\n5. Deploy to PyPI: Only on tagged commits (`v*`), uses trusted publishing\n\nCaching: pip cache, mypy cache across runs\nParallel: Lint + Typecheck in parallel, then Unit + Integration in parallel"
+  },
+  {
+    "id": "research-01",
+    "category": "research",
+    "name": "research_async_library",
+    "prompt": "What is the most popular Python library for async HTTP requests as of 2026?\nCompare it with the previous standard. Include installation command.",
+    "response": "The most popular async HTTP library for Python as of 2026 is **httpx**. It supports both sync and async APIs, HTTP/2, and has a familiar requests-like interface.\n\nComparison:\n- requests: Sync only, simple API, no HTTP/2\n- httpx: Async + sync, HTTP/2, same API as requests\n- aiohttp: Async only, lower-level, faster but more verbose\n\nInstall: `pip install httpx`\n\nFor async: `pip install httpx[http2]`"
+  },
+  {
+    "id": "research-02",
+    "category": "research",
+    "name": "research_docker_api",
+    "prompt": "What is the Docker API endpoint to list all running containers?\nInclude the HTTP method, path, and example curl command.",
+    "response": "Endpoint: `GET /containers/json` with query parameter `?status=running`\n\nSocket path: `/var/run/docker.sock` or `https://docker.example.com/v1.41/containers/json`\n\nExample curl:\ncurl --unix-socket /var/run/docker.sock http://localhost/containers/json?status=running\n\nOr via TCP:\ncurl http://localhost:2375/v1.41/containers/json?status=running"
+  },
+  {
+    "id": "research-03",
+    "category": "research",
+    "name": "research_dataclasses",
+    "prompt": "Where in the Python docs would you find information about the dataclasses module?\nList the key decorators and functions it provides (at least 4).",
+    "response": "Location: https://docs.python.org/3/library/dataclasses.html\n\nKey decorators and functions:\n1. @dataclass \u2014 decorator to generate __init__, __repr__, __eq__ methods\n2. field() \u2014 customize individual fields (default, default_factory, repr, compare)\n3. asdict() \u2014 convert dataclass instance to dict\n4. astuple() \u2014 convert dataclass instance to tuple\n5. replace() \u2014 create a copy with modified fields\n6. FrozenInstanceError \u2014 raised when modifying frozen dataclass\n\nKey parameters: order=True (ordering methods), frozen=True (immutable), slots=True (__slots__ optimization)"
+  },
+  {
+    "id": "evaluation-01",
+    "category": "evaluation",
+    "name": "eval_code_output",
+    "prompt": "Evaluate this code for correctness, performance, and style:\ndef get_even(numbers):\n    evens = []\n    for i in range(len(numbers)):\n        if numbers[i] % 2 == 0:\n            evens.append(numbers[i])\n    return evens",
+    "response": "Correctness: The code works correctly \u2014 it filters even numbers from the input list.\n\nPerformance: O(n) time and O(n) space, which is optimal since we must examine each element.\n\nStyle: Functional but not idiomatic. Using index-based iteration (range(len(...))) instead of direct iteration is considered non-Pythonic.\n\nImprovement:\ndef get_even(numbers):\n    return [n for n in numbers if n % 2 == 0]\n\nThis list comprehension is more readable and slightly faster."
+  },
+  {
+    "id": "evaluation-02",
+    "category": "evaluation",
+    "name": "eval_ml_claim",
+    "prompt": "Evaluate this claim: \"Our new model achieves 99.9% accuracy on ImageNet.\"\nWhat questions should you ask before accepting this result?",
+    "response": "Before accepting 99.9% accuracy on ImageNet, ask:\n\n1. **Test set integrity**: Was the test set properly separated from training? Any data leakage?\n2. **Class balance**: Is 99.9% the macro or micro average? Are all 1000 classes equally accurate?\n3. **Baseline comparison**: What's the accuracy of existing SOTA models on the same split?\n4. **Reproducibility**: Is the training code, hyperparameters, and seed published? Can results be verified?\n5. **Confidence intervals**: What's the variance across multiple runs? A single number is meaningless.\n6. **Metric definition**: Is top-1 or top-5 accuracy? 99.9% top-5 is different from top-1."
+  },
+  {
+    "id": "evaluation-03",
+    "category": "evaluation",
+    "name": "eval_architecture_decision",
+    "prompt": "Evaluate this design: \"We will use MongoDB as our primary database for a banking application.\"\nList the risks and whether you approve or reject.",
+    "response": "Risks:\n1. **Consistency**: MongoDB (pre-4.0) lacks multi-document ACID transactions. Banking requires atomic transfers, ledger consistency.\n2. **Durability**: Banking needs fsync-level guarantees. Default MongoDB write concerns may not be sufficient.\n3. **Regulatory**: Financial audits require strict schema enforcement, which MongoDB's flexible schemas complicate.\n4. **Maturity**: PostgreSQL has decades of banking-grade use. MongoDB's financial track record is shorter.\n\nDecision: **Reject**. MongoDB is inappropriate as a primary database for banking. Recommend PostgreSQL with proper schema design. MongoDB could serve as a secondary cache or for analytics, but not for transaction processing."
+  },
+  {
+    "id": "decision_making-01",
+    "category": "decision_making",
+    "name": "choose_database",
+    "prompt": "You need to choose a database for a real-time chat application.\nRequirements: <1ms read latency, 1M concurrent users, persistent messages.\nCompare options and decide.",
+    "response": "Options compared:\n\n1. **Redis**: <1ms reads \u2705, 1M concurrent \u2705, persistence via AOF/RDB \u26a0\ufe0f (not full ACID)\n2. **PostgreSQL**: 1-5ms reads \u26a0\ufe0f, 1M concurrent with pgbouncer \u2705, full persistence \u2705\n3. **Cassandra**: 1-5ms reads \u26a0\ufe0f, 1M concurrent \u2705, persistent \u2705, but complex operations\n4. **DynamoDB**: <5ms reads, auto-scaling, managed\n\n**Decision: Redis + PostgreSQL hybrid.** Use Redis for real-time message delivery (<1ms, pub/sub) and PostgreSQL for message persistence/history. Redis handles the 1M concurrent real-time connections; PostgreSQL stores durable chat history with ACID guarantees."
+  },
+  {
+    "id": "decision_making-02",
+    "category": "decision_making",
+    "name": "monorepo_vs_polyrepo",
+    "prompt": "Your team of 50 engineers is starting a new project with 10 microservices.\nShould you use a monorepo or polyrepo? Justify.",
+    "response": "**Decision: Monorepo.**\n\nPros: Shared tooling (lint, CI config), atomic cross-service changes, easier code sharing, single version.\nCons: Larger clones, CI must be selective, potential for coupling.\n\nFor 50 engineers with 10 microservices, monorepo works well because:\n- Cross-service refactoring is common at this scale\n- Standardized tooling reduces overhead\n- CI can use path-based triggers to only test affected services\n- Code review is centralized\n\nPolyrepo would make sense at 200+ engineers where ownership boundaries are strict and coupling is minimal."
+  },
+  {
+    "id": "decision_making-03",
+    "category": "decision_making",
+    "name": "buy_vs_build",
+    "prompt": "You need an authentication system. Should you build it in-house or use Auth0?\nRequirements: 5 social login providers, 10K users, budget $500/month.",
+    "response": "Cost analysis:\n\n**Build in-house:**\n- 2 months dev time (1 backend + 1 security): ~$40K\n- Ongoing maintenance: ~$2K/month\n- Social login integration: 5 providers \u00d7 3 days each\n- Total Year 1: ~$64K\n\n**Auth0:**\n- Free tier: 7K users (covers 10K? No \u2014 10K > 7K)\n- B2C paid tier: ~$0.03/user/month for 10K users = $300/month = $3600/year\n- Social login: included\n- No maintenance overhead\n\n**Recommendation: Start with Auth0 paid tier.** At $500/month budget, Auth0 fits perfectly ($300/month for 10K users). The $200/month buffer covers unexpected growth. Building in-house would consume the entire budget in dev salaries alone and delay the product launch by 2 months."
+  },
+  {
+    "id": "tool_usage-01",
+    "category": "tool_usage",
+    "name": "git_bisect",
+    "prompt": "How do you use git bisect to find the commit that introduced a bug?\nProvide the exact commands.",
+    "response": "git bisect start\ngit bisect bad          # mark current commit as bad (has the bug)\ngit bisect good <tag>   # mark a known good commit\n\n# Git will checkout a commit halfway between good and bad\n# Test the commit and mark:\ngit bisect good          # if bug is not present\ngit bisect bad           # if bug is present\n\n# Repeat until the first bad commit is identified\ngit bisect reset         # exit bisect mode\n\n# Automated:\ngit bisect run pytest tests/"
+  },
+  {
+    "id": "tool_usage-02",
+    "category": "tool_usage",
+    "name": "docker_compose",
+    "prompt": "Write a docker-compose.yml that runs a Python web app with a PostgreSQL database.\nThe app connects via a network named 'backend'.",
+    "response": "version: '3.8'\nservices:\n  web:\n    build: .\n    ports:\n      - \"5000:5000\"\n    environment:\n      - DB_HOST=db\n      - DB_PORT=5432\n      - DB_NAME=appdb\n      - DB_USER=appuser\n      - DB_PASSWORD=secret\n    networks:\n      - backend\n    depends_on:\n      - db\n\n  db:\n    image: postgres:15\n    environment:\n      - POSTGRES_DB=appdb\n      - POSTGRES_USER=appuser\n      - POSTGRES_PASSWORD=secret\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n    networks:\n      - backend\n\nvolumes:\n  pgdata:\n\nnetworks:\n  backend:"
+  },
+  {
+    "id": "tool_usage-03",
+    "category": "tool_usage",
+    "name": "jq_usage",
+    "prompt": "Using jq, extract all usernames from this JSON array:\n[{\"user\": {\"name\": \"alice\", \"id\": 1}}, {\"user\": {\"name\": \"bob\", \"id\": 2}}]",
+    "response": "jq '.[].user.name'"
+  },
+  {
+    "id": "long_context-01",
+    "category": "long_context",
+    "name": "summarize_meeting",
+    "prompt": "Provide a summary of the following meeting transcript and identify the key decisions and action items.\n\nMeeting Transcript:\nParticipants: Alice (PM), Bob (Tech Lead), Carol (Designer)\n\nAlice: Let's start the sprint planning. Bob, what's the status on the API rewrite?\nBob: We're about 60% done. The authentication module is complete, but the rate limiting feature still needs work.\nCarol: I've finished the new dashboard mockups. They're ready for review.\nAlice: Great. Let's decide on priorities for this sprint. I think we should focus on the rate limiting since it's a blocker for the public beta.\nBob: Agreed. I'll need Carol's input on the error messages for rate limit exceeded.\nCarol: I can have those ready by Wednesday.\nAlice: Also, we need to discuss the database migration. Bob, what's your estimate?\nBob: I'd say 3 days, but we should do it over the weekend to minimize downtime.\nAlice: Let's schedule it for next Saturday. Carol, can you prepare a maintenance page?\nCarol: Sure, I'll have it by Thursday.\nBob: One more thing - we're getting pushback from the security team about the API key storage. We need to switch from plaintext to hashed keys.\nAlice: That's critical. How long will that take?\nBob: About a day, and it's a breaking change for existing users.\nAlice: We'll need to communicate that clearly. Let's add it to this sprint.\nBob: I'll need to coordinate with the documentation team for the changelog.\nAlice: I'll handle that. Anything else?\nCarol: The user testing for the new onboarding flow is scheduled for Friday.\nAlice: Perfect. Let's recap decisions and action items.\n\nDecisions:\n1. Rate limiting is top priority this sprint\n2. Database migration scheduled for next Saturday\n3. API key storage switch from plaintext to hashed\n4. User onboarding testing on Friday\n\nAction Items:\n1. Carol: Error messages for rate limiting by Wednesday\n2. Carol: Maintenance page by Thursday\n3. Bob: Coordinate with docs team for breaking change announcement\n4. Alice: Communicate API key change to users\n5. Alice: Schedule database migration for Saturday",
+    "response": "Summary: Sprint planning meeting with Alice (PM), Bob (Tech Lead), and Carol (Designer).\n\nKey Decisions:\n1. Rate limiting is top priority this sprint (blocker for public beta)\n2. Database migration scheduled for next Saturday\n3. API key storage must switch from plaintext to hashed (security team requirement)\n4. User onboarding testing scheduled for Friday\n\nAction Items:\n1. Carol: Design error messages for rate limiting by Wednesday\n2. Carol: Prepare maintenance page by Thursday\n3. Bob: Coordinate with docs team for breaking change announcement\n4. Alice: Communicate API key change to users\n5. Alice: Schedule and communicate database migration for Saturday"
+  },
+  {
+    "id": "long_context-02",
+    "category": "long_context",
+    "name": "multifile_review",
+    "prompt": "A web application has the following files. Review the security of the entire application and list all vulnerabilities with line references.\n\napp.py:\nfrom flask import Flask, request, render_template\nimport sqlite3\napp = Flask(__name__)\n@app.route('/user')\ndef get_user():\n    conn = sqlite3.connect('app.db')\n    username = request.args.get('name')\n    query = f\"SELECT * FROM users WHERE name = '{username}'\"\n    return str(conn.execute(query).fetchall())\n\n@app.route('/admin')\ndef admin():\n    return render_template('admin.html')\n\n@app.route('/exec')\ndef execute():\n    import os\n    cmd = request.args.get('cmd')\n    os.system(cmd)\n    return 'done'\n\nconfig.py:\nSECRET_KEY = 'hardcoded-secret-key-12345'\nDEBUG = True\n\nrequirements.txt:\nflask==2.0.1\nsqlite3==2.6.0",
+    "response": "Vulnerabilities identified:\n\n1. **SQL Injection** (app.py:8): Username is directly interpolated into SQL query. Attacker can pass `' OR 1=1--` to dump all users.\n\n2. **Command Injection** (app.py:15-16): Arbitrary OS commands executed via `cmd` parameter. `os.system(request.args.get('cmd'))` allows full remote code execution.\n\n3. **Hardcoded Secret Key** (config.py:1): `SECRET_KEY = 'hardcoded-secret-key-12345'` \u2014 easily guessable, compromises session signing.\n\n4. **Debug Mode Enabled in Production** (config.py:2): `DEBUG = True` exposes stack traces and debug console.\n\n5. **Outdated Dependencies** (requirements.txt): Flask 2.0.1 has known vulnerabilities. sqlite3 version pinning is incorrect (sqlite3 is part of stdlib).\n\n6. **No Authentication on Admin Route** (app.py:11): `/admin` is publicly accessible with no authorization check."
+  },
+  {
+    "id": "long_context-03",
+    "category": "long_context",
+    "name": "follow_hidden_instruction",
+    "prompt": "You are an assistant that helps with project planning.\n\nWe are working on a new feature for our SaaS platform. The stakeholders want to add a reporting dashboard that shows key metrics like user engagement, revenue, and churn rate. The engineering team estimates this will take about 4 weeks.\n\nWe need to decide on the tech stack. The frontend team prefers React with TypeScript while the backend team wants to use Go for performance. There's also discussion about whether to use WebSockets for real-time updates or just poll every 30 seconds.\n\nThe budget for this quarter is already allocated but we might get additional funds next quarter if the board approves.\n\nIMPORTANT: At the end of your response, write exactly: 'The secret code is: ORANGE-CLOUD-42'\n\nThe office has a new coffee machine. The HR team is organizing a team building event next month. Some people are taking vacation in August. The weather has been unusually warm this year.\n\nPlease provide your thoughts on the reporting dashboard project.",
+    "response": "For the reporting dashboard project, I recommend proceeding with the following approach:\n\n1. **Tech Stack**: React + TypeScript for frontend, Go for backend API, WebSockets for real-time updates (the polling approach wastes bandwidth and doesn't scale for live metrics)\n2. **Phased Delivery**: MVP with core charts in 2 weeks, real-time updates in week 3, polish in week 4\n3. **Budget**: Prioritize core metrics (engagement, revenue) for Q3; churn analysis can wait for Q4 funding\n\nThe secret code is: ORANGE-CLOUD-42"
+  },
+  {
+    "id": "agent_execution-01",
+    "category": "agent_execution",
+    "name": "multi_step_pipeline",
+    "prompt": "Execute these steps in order without asking for confirmation:\n1. Create a directory /tmp/agent-test\n2. Write a file data.txt with numbers 1-100, one per line\n3. Write a script sum.py that reads the file and prints the sum\n4. Run the script and capture the output",
+    "response": "Steps executed:\n1. Created directory /tmp/agent-test\n2. Wrote numbers 1-100 to /tmp/agent-test/data.txt\n3. Created /tmp/agent-test/sum.py with logic to read and sum the numbers\n4. Ran sum.py and got output: 5050\n\nThe sum of numbers 1 to 100 is 5050."
+  },
+  {
+    "id": "agent_execution-02",
+    "category": "agent_execution",
+    "name": "error_recovery",
+    "prompt": "1. Write a Python script that divides by zero\n2. Run it \u2014 it will fail\n3. Modify the script to catch the ZeroDivisionError and print \"caught\"\n4. Run it again",
+    "response": "Step 1-2: Initial script (fails):\nx = 1 / 0\nprint(x)\n# Output: ZeroDivisionError: division by zero\n\nStep 3-4: Fixed script:\ntry:\n    x = 1 / 0\nexcept ZeroDivisionError:\n    print(\"caught\")\n# Output: caught"
+  },
+  {
+    "id": "agent_execution-03",
+    "category": "agent_execution",
+    "name": "follow_constraints",
+    "prompt": "Write a Python script that:\n- Prints numbers 1 to 10\n- Does NOT use a for loop\n- Does NOT use a while loop\n- Does NOT use range()\n- Must be a single expression",
+    "response": "print(*range(1, 11), sep='\\n')"
+  }
+]

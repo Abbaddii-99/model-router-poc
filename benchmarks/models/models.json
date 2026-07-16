@@ -1,0 +1,128 @@
+{
+  "models": [
+    {
+      "name": "Big Pickle",
+      "provider": "openai",
+      "interface": "chat_completion",
+      "config": {
+        "model_id": "big-pickle",
+        "api_base": "",
+        "api_key": "${OPENAI_API_KEY}",
+        "max_tokens": 4096,
+        "temperature": 0.0
+      },
+      "execution": {
+        "max_retries": 2,
+        "timeout_per_task_s": 120,
+        "concurrency": 1
+      }
+    },
+    {
+      "name": "DeepSeek V4 Flash Free",
+      "provider": "file_provider",
+      "interface": "file_api",
+      "config": {
+        "model_id": "opencode/deepseek-v4-flash-free",
+        "api_base": "",
+        "api_key": "${MODEL_API_KEY}",
+        "max_tokens": 4096,
+        "temperature": 0.0
+      },
+      "execution": {
+        "max_retries": 2,
+        "timeout_per_task_s": 120,
+        "concurrency": 1
+      }
+    },
+    {
+      "name": "Hy3 Free",
+      "provider": "openrouter",
+      "interface": "chat_completion",
+      "config": {
+        "model_id": "hy3-free",
+        "api_base": "",
+        "api_key": "${OPENROUTER_API_KEY}",
+        "max_tokens": 4096,
+        "temperature": 0.0
+      },
+      "execution": {
+        "max_retries": 2,
+        "timeout_per_task_s": 120,
+        "concurrency": 1
+      }
+    },
+    {
+      "name": "MiMo V2.5 Free",
+      "provider": "openrouter",
+      "interface": "chat_completion",
+      "config": {
+        "model_id": "mimo-v2.5-free",
+        "api_base": "",
+        "api_key": "${OPENROUTER_API_KEY}",
+        "max_tokens": 4096,
+        "temperature": 0.0
+      },
+      "execution": {
+        "max_retries": 2,
+        "timeout_per_task_s": 120,
+        "concurrency": 1
+      }
+    },
+    {
+      "name": "Nemotron 3 Ultra Free",
+      "provider": "openrouter",
+      "interface": "chat_completion",
+      "config": {
+        "model_id": "nemotron-3-ultra-free",
+        "api_base": "",
+        "api_key": "${OPENROUTER_API_KEY}",
+        "max_tokens": 4096,
+        "temperature": 0.0
+      },
+      "execution": {
+        "max_retries": 2,
+        "timeout_per_task_s": 120,
+        "concurrency": 1
+      }
+    },
+    {
+      "name": "North Mini Code Free",
+      "provider": "openrouter",
+      "interface": "chat_completion",
+      "config": {
+        "model_id": "north-mini-code-free",
+        "api_base": "",
+        "api_key": "${OPENROUTER_API_KEY}",
+        "max_tokens": 4096,
+        "temperature": 0.0
+      },
+      "execution": {
+        "max_retries": 2,
+        "timeout_per_task_s": 120,
+        "concurrency": 1
+      }
+    },
+    {
+      "name": "Ollama Local",
+      "provider": "ollama",
+      "interface": "generate",
+      "config": {
+        "model_id": "llama3",
+        "api_base": "http://localhost:11434",
+        "api_key": "",
+        "max_tokens": 4096,
+        "temperature": 0.0
+      },
+      "execution": {
+        "max_retries": 2,
+        "timeout_per_task_s": 120,
+        "concurrency": 1
+      }
+    }
+  ],
+  "execution": {
+    "max_retries": 2,
+    "timeout_per_task_s": 120,
+    "concurrency": 1
+  }
+}

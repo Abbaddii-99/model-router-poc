@@ -1,0 +1,27 @@
+{
+  "id": "refactor-03",
+  "category": "refactor",
+  "name": "split_god_function",
+  "description": "Split a god function into single-responsibility functions",
+  "prompt": "Split this function into smaller, single-responsibility functions:\ndef process_data(data):\n    cleaned = []\n    for d in data:\n        if d is not None:\n            cleaned.append(str(d).strip().lower())\n    counts = {}\n    for item in cleaned:\n        counts[item] = counts.get(item, 0) + 1\n    sorted_items = sorted(counts.items(), key=lambda x: -x[1])\n    return sorted_items[:10]",
+  "evaluation": {
+    "method": "rubric_auto",
+    "config": {}
+  },
+  "scoring_rubric": [
+    {
+      "condition": "Extracts clean_data function",
+      "points": 30
+    },
+    {
+      "condition": "Extracts count_frequencies function",
+      "points": 30
+    },
+    {
+      "condition": "Extracts top_n function, original calls all three",
+      "points": 40
+    }
+  ],
+  "pass_threshold": 60,
+  "dependencies": []
+}
